@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713">
+<meta name="description" content="A little universe made from little things I remember.">
+<title>For Meri Muni — A Little Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090713;--panel:rgba(27,20,45,.78);--line:rgba(218,196,255,.16);--lav:#decaff;--lav2:#a98ce5;--ink:#fbf8ff;--muted:#b9abc9;--gold:#f1ddb5;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% -15%,#392550 0%,#1b132d 34%,#0d0a18 68%,#090713 100%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--lav);outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+.topbar{position:fixed;z-index:20;top:0;left:0;right:0;padding:15px 0;background:linear-gradient(#090713e8,#09071388 72%,transparent);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:#e8dcfa;font-size:.68rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #d8c3ff55;border-radius:50%;color:var(--lav);font:1rem "Playfair Display",serif}
+.links{display:flex;gap:28px;color:#c9bbda;font-size:.78rem}.links a:hover{color:white}
+.pill,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d8c3ff55;border-radius:999px;padding:12px 18px;background:#b99beb20;color:#f0e7ff;font-size:.76rem;font-weight:700;transition:.25s var(--ease);cursor:pointer}
+.pill{padding:9px 15px;font-size:.7rem;background:transparent}.pill:hover,.btn:hover{transform:translateY(-2px);background:#b99beb35}
+.menu{display:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;background:#ffffff08}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 80px;position:relative;isolation:isolate;overflow:hidden}
+.orbit{position:absolute;left:50%;top:48%;width:min(60vw,500px);aspect-ratio:1;border:1px solid #dbc6ff20;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 90px #b48ce511,inset 0 0 70px #b48ce509;animation:spin 60s linear infinite;z-index:-1}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:15% -10%;border:1px solid #dbc6ff16;border-radius:50%;transform:rotate(-30deg)}.orbit:after{inset:27% -18%;transform:rotate(30deg)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.moon{width:65px;height:65px;margin:0 auto 33px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff9ed,#e8d8ff 43%,#9d80c7 80%);box-shadow:0 0 35px #d7c0ff77,0 0 100px #b18ce844;position:relative}
+.moon:after{content:"";position:absolute;width:59px;height:59px;left:22px;top:-8px;border-radius:50%;background:#1a122b}
+.kicker,.eyebrow{color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font:500 clamp(3.3rem,9vw,7.5rem)/.96 "Playfair Display",serif;letter-spacing:-.055em;margin-bottom:22px}
+h1 em,h2 em{color:var(--lav);font-weight:500}
+.hero-copy{max-width:510px;margin:0 auto 30px;color:#cbbfda;line-height:1.9;font-size:.94rem}
+.hero-copy strong{color:#fff}
+.scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#8c809b;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:28px;margin:10px auto 0;background:linear-gradient(var(--lav),transparent)}
+.section{padding:105px 0;position:relative}
+.eyebrow{color:var(--lav2);font-size:.62rem}
+h2{font:500 clamp(2.5rem,5.5vw,4.5rem)/1.04 "Playfair Display",serif;letter-spacing:-.04em;margin:13px 0 15px}
+.intro{max-width:650px;color:var(--muted);font-size:.9rem;line-height:1.9}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:42px}
+.constellation{min-height:400px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 50% 48%,#7957a944,transparent 52%),linear-gradient(145deg,#211834,#0f0b1c);box-shadow:0 28px 80px #0007}
+.constellation:before,.constellation:after{content:"";position:absolute;left:50%;top:48%;width:235px;height:235px;border:1px solid #d9c2ff26;border-radius:50%;transform:translate(-50%,-50%)}
+.constellation:after{width:340px;height:340px;border-style:dashed;opacity:.55}
+.constellation svg{position:absolute;inset:0;width:100%;height:100%}.constellation path{fill:none;stroke:#d8c0ff62;stroke-width:1.3;stroke-dasharray:4 7}
+.node{position:absolute;z-index:2;border:1px solid #d8c3ff55;border-radius:99px;padding:11px 14px;background:#0d091eea;color:#eee4ff;font-size:.68rem;cursor:pointer;backdrop-filter:blur(10px);transition:.2s}
+.node:hover{transform:translateY(-3px);background:#604b80}.node small{display:block;color:#a994c9;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:3px}
+.n1{left:7%;top:18%}.n2{right:6%;top:36%}.n3{left:16%;bottom:17%}
+.map-hint{position:absolute;bottom:17px;left:0;right:0;text-align:center;color:#9789a8;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase}
+.notes{display:grid;gap:13px}.note{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:17px;border-radius:17px;background:linear-gradient(100deg,#a37bcc20,#ffffff04);border:1px solid transparent;transition:.2s}
+.note:hover{border-color:var(--line);transform:translateX(4px)}
+.num{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d8c3ff55;border-radius:50%;color:var(--lav);font:1rem "Playfair Display",serif}
+.note h3{font:500 1.24rem "Playfair Display",serif;margin:0 0 6px}.note p{font-size:.78rem;line-height:1.75;color:#b9adc9;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:38px}
+.card{min-height:215px;text-align:left;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#291f40c9,#100c1e);cursor:pointer;transition:.25s var(--ease);position:relative;overflow:hidden}
+.card:after{content:"✧";position:absolute;right:18px;top:4px;color:#d8c3ff24;font-size:3rem}
+.card:hover{transform:translateY(-6px);border-color:#d8c3ff66;box-shadow:0 18px 45px #0005}
+.card-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:14px;color:var(--lav);margin-bottom:20px;background:#b99beb12}
+.card small{color:#a994c9;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase}.card h3{font:500 1.35rem "Playfair Display",serif;margin:8px 0}.card p{font-size:.77rem;line-height:1.7;color:var(--muted);max-width:260px;margin:0}.open{display:inline-block;margin-top:17px;color:var(--lav);font-size:.68rem;font-weight:700}
+.quiz{margin-top:38px;padding:clamp(22px,4vw,42px);border:1px solid #d8c3ff33;border-radius:28px;background:linear-gradient(145deg,#241b38ed,#100c1ef5);box-shadow:0 28px 80px #0007;position:relative;overflow:hidden}
+.quiz:before{content:"";position:absolute;right:-130px;top:-170px;width:330px;height:330px;border-radius:50%;background:#a17bc51c;filter:blur(15px)}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;color:#b7a9c9;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+.progress{height:4px;background:#ffffff16;border-radius:99px;margin:20px 0 34px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#8e70c9,#ccb0fa,#efc9e9);transition:width .4s}
+.meta{font-size:.6rem;color:#a994c9;letter-spacing:.17em;text-transform:uppercase;margin-bottom:12px}
+.question{max-width:750px;font:500 clamp(1.55rem,3.5vw,2.5rem)/1.22 "Playfair Display",serif;margin-bottom:25px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:800px}
+.answer{min-height:62px;display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #d8c3ff2c;border-radius:15px;background:#ffffff06;color:#e4daef;text-align:left;font-size:.79rem;line-height:1.5;cursor:pointer;transition:.2s}
+.answer:hover:not(:disabled){border-color:#d8c3ff88;background:#aa8bda19;transform:translateY(-2px)}
+.letter{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #d8c3ff40;border-radius:8px;color:#bda8dc;font-size:.63rem}
+.answer.correct{border-color:#9bd6ad99;background:#5e9d741c;color:#effff2}.answer.wrong{border-color:#df9bb599;background:#9f4d701c;color:#ffeaf0}.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:18px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;color:#d3c7e1;font-size:.78rem;line-height:1.7}.feedback.show{display:block}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}.hint{font-size:.66rem;color:#9589a5}.next{opacity:.4;pointer-events:none}.next.ready{opacity:1;pointer-events:auto}
+.result{display:none;text-align:center;padding:20px 0 0}.result.show{display:block}.score{font:500 4.5rem "Playfair Display",serif;color:var(--lav);margin:0}.result h3{font:500 1.8rem "Playfair Display",serif;margin:10px}.result p{max-width:500px;margin:0 auto 22px;color:var(--muted);font-size:.85rem;line-height:1.8}
+.vault{max-width:850px;margin:38px auto 0;padding:clamp(25px,5vw,48px);border:1px solid #d8c3ff33;border-radius:28px;background:radial-gradient(circle at 50% 0,#9a75cf28,transparent 50%),linear-gradient(145deg,#241a38,#100c1e);text-align:center;box-shadow:0 28px 80px #0007}
+.lock{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 18px;border:1px solid var(--line);border-radius:50%;color:var(--lav);font-size:1.4rem;background:#b99beb12}
+.vault h3{font:500 1.7rem "Playfair Display",serif;margin:0 0 10px}.vault>p{max-width:500px;margin:0 auto 20px;color:var(--muted);font-size:.82rem;line-height:1.8}
+.letter-content{display:none;max-width:620px;margin:25px auto 0;padding:26px;text-align:left;border:1px solid var(--line);border-radius:19px;background:#09071355}.letter-content.show{display:block}
+.letter-content p{color:#d0c5df;font-size:.86rem;line-height:1.9;margin:0 0 13px}.signature{text-align:right;color:var(--lav)!important;font:italic 1.1rem "Playfair Display",serif!important;margin-top:20px!important}
+.footer{padding:25px;text-align:center;border-top:1px solid #d8c3ff12;color:#827690;font-size:.57rem;letter-spacing:.2em;text-transform:uppercase}.footer span{color:var(--lav);padding:0 8px}
+.modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:#05040ccc;backdrop-filter:blur(12px)}.modal.show{display:grid}
+.modal-box{position:relative;width:min(540px,100%);max-height:80svh;overflow:auto;padding:33px;border:1px solid #d8c3ff55;border-radius:23px;background:linear-gradient(145deg,#2b2142,#151025);box-shadow:0 30px 90px #0009;animation:rise .3s both}
+.close{position:absolute;top:13px;right:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#ffffff08;font-size:1.2rem;cursor:pointer}
+.modal-label{color:var(--lav2);font-size:.59rem;letter-spacing:.2em;text-transform:uppercase}.modal h3{font:500 1.9rem "Playfair Display",serif;margin:12px 40px 16px 0}.modal p{color:#d0c5df;line-height:1.9;font-size:.87rem;margin:0 0 12px}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s var(--ease)}.reveal.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.story{grid-template-columns:1fr;gap:25px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:span 2}}
+@media(max-width:620px){
+.wrap{width:calc(100% - 34px)}.topbar{padding:11px 0}.brand{font-size:.59rem}.links{display:none;position:absolute;top:58px;left:17px;right:17px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#140f24;flex-direction:column;gap:0}.links.open{display:flex}.links a{padding:13px}.pill{display:none}.menu{display:block}
+.hero{min-height:92svh;padding:110px 17px 78px}.orbit{width:78vw}.moon{width:56px;height:56px}.moon:after{width:51px;height:51px;left:18px}.kicker{font-size:.56rem}h1{font-size:clamp(3rem,13.5vw,5rem)}.hero-copy{font-size:.85rem;max-width:340px}
+.section{padding:80px 0}h2{font-size:2.55rem}.intro{font-size:.83rem}.constellation{min-height:325px;border-radius:22px}.constellation:before{width:195px;height:195px}.constellation:after{width:280px;height:280px}.node{font-size:.6rem;padding:9px 11px}.n1{left:3%}.n2{right:2%}.n3{left:10%}.cards{grid-template-columns:1fr}.card,.card:last-child{grid-column:auto;min-height:180px}.quiz{padding:21px 16px;border-radius:22px}.quiz-head{font-size:.54rem}.progress{margin:16px 0 28px}.question{font-size:1.52rem}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:56px;font-size:.77rem}.controls{align-items:flex-end}.hint{max-width:150px;font-size:.61rem}.btn{padding:11px 15px;font-size:.7rem;white-space:nowrap}.vault{padding:27px 17px;border-radius:23px}.letter-content{padding:20px 17px}.modal-box{padding:29px 22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="topbar"><nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="#home"><span class="mark">✦</span><span>A little universe · MM</span></a>
+<div class="links" id="links"><a href="#story">Our little story</a><a href="#letters">Open when...</a><a href="#quiz">A tiny quiz</a></div>
+<a class="pill" href="#vault">One last thing ↗</a><button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="orbit" aria-hidden="true"></div><div><div class="moon" aria-hidden="true"></div><p class="kicker">A small place in this enormous universe</p><h1>For my <em>Meri Muni.</em></h1><p class="hero-copy">I collected a few little things — <strong>some conversations, a favourite memory, a nickname</strong> — and gave them a universe of their own.</p><a class="btn" href="#story">Step inside <span>↘</span></a></div><div class="scroll">there's a little more below</div></section>
+<section class="section" id="story"><div class="wrap">
+<div class="reveal"><div class="eyebrow">01 / little things I remember</div><h2>Not every star is far away.<br><em>Some are little memories.</em></h2><p class="intro">A few moments don't need a big occasion to matter. Sometimes it's just a conversation, a walk, or a joke that only makes sense to us.</p></div>
+<div class="story"><div class="constellation reveal" aria-label="Interactive constellation of three memories">
+<svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true"><path d="M90 95 L250 195 L402 145 M250 195 L150 322 M90 95 L402 145"/></svg>
+<button class="node n1" data-memory="first"><small>the beginning</small>First conversations</button><button class="node n2" data-memory="walk"><small>the one I kept</small>After the farewell</button><button class="node n3" data-memory="jokes"><small>our own genre</small>Dark baatein</button><div class="map-hint">tap a star · open a memory</div></div>
+<div class="notes reveal">
+<article class="note"><div class="num">01</div><div><h3>Where it started</h3><p>Our first proper conversation was about getting to know each other. Just two people asking, answering, and slowly becoming familiar.</p></div></article>
+<article class="note"><div class="num">02</div><div><h3>The walk after farewell</h3><p>We walked back after the farewell. Nothing over-the-top happened — but somehow, that simple walk became one of the moments I wanted to keep.</p></div></article>
+<article class="note"><div class="num">03</div><div><h3>Our questionable humour</h3><p>Mostly dark baatein. 😭 Probably not the kind of conversation everyone would understand, and that's exactly why it belongs here.</p></div></article>
+</div></div></div></section>
+<section class="section" id="letters"><div class="wrap"><div class="reveal"><div class="eyebrow">02 / little notes, for different days</div><h2>Open one <em>whenever.</em></h2><p class="intro">No special reason needed. Just pick an envelope and read what's inside.</p></div>
+<div class="cards">
+<button class="card reveal" data-letter="heavy"><span class="card-icon">☾</span><small>open when...</small><h3>The day feels heavy</h3><p>A gentle reminder to take things one moment at a time.</p><span class="open">Open this note ↗</span></button>
+<button class="card reveal" data-letter="smile"><span class="card-icon">✧</span><small>open when...</small><h3>You need a smile</h3><p>Contains one biryani reference and an unresolved colour mystery.</p><span class="open">Open this note ↗</span></button>
+<button class="card reveal" data-letter="talks"><span class="card-icon">⌁</span><small>open when...</small><h3>You miss our talks</h3><p>A little reminder of how an ordinary conversation can become familiar.</p><span class="open">Open this note ↗</span></button>
+</div></div></section>
+<section class="section" id="quiz"><div class="wrap"><div class="reveal"><div class="eyebrow">03 / a tiny memory check</div><h2>How many little details<br><em>will you remember?</em></h2><p class="intro">Six questions. A few familiar moments. No pressure and definitely no serious exam energy. Just a tiny quiz about us. ✦</p></div>
+<div class="quiz reveal"><div class="quiz-head"><span>✦ &nbsp; The little us quiz</span><span id="qcount">01 / 06</span></div><div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
+<div id="game"><div class="meta" id="meta">A detail from the beginning</div><h3 class="question" id="question">Think back to our first proper conversation. What were we doing?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="controls"><span class="hint" id="hint">Take your time. The stars aren't going anywhere.</span><button class="btn next" id="next" type="button">Next memory →</button></div></div>
+<div class="result" id="result" aria-live="polite"><p class="score" id="score">0/6</p><h3 id="resulttitle">A little constellation.</h3><p id="resultcopy"></p><button class="btn" id="retry" type="button">Try again ↻</button> <a class="btn" href="#vault">See my note ↘</a></div>
+</div></div></section>
+<section class="section" id="vault"><div class="wrap"><div class="reveal" style="text-align:center"><div class="eyebrow">04 / the last little corner</div><h2>One more thing,<br><em>before you go.</em></h2><p class="intro" style="margin:auto">There's a note tucked away here. Finish the little quiz to unlock it — any score counts.</p></div>
+<div class="vault reveal"><div class="lock" id="lock">⌑</div><h3 id="vaulttitle">A note is waiting behind this door.</h3><p id="vaulthint">Complete all six questions and this little corner will open. No perfect score needed.</p>
+<div class="letter-content" id="vaultcontent"><h3>Meri Muni,</h3><p>I wanted to make something that felt a little more personal than a plain message. So I built this tiny universe out of details I remember — our first proper conversation when we were getting to know each other, our mostly-dark talks, and that walk back after the farewell.</p><p>Maybe these moments look ordinary from the outside. But I still remember that walk, and I like that it became one of my favourite little memories. I hope this page gives you the same kind of small smile I had while putting it together.</p><p>Also, I wrote “black shyd” for your favourite colour because I wasn't fully sure. 😭 You'll have to confirm that one for me.</p><p>And whatever the day looks like, I hope you always find a reason to smile — even if that reason is just biryani.</p><p class="signature">— Saif ✦</p></div>
+</div></div></section>
+</main><footer class="footer">made from little details <span>✦</span> for meri muni</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modaltitle"><div class="modal-box"><button class="close" id="close" aria-label="Close note">×</button><div class="modal-label">a note, just for you</div><h3 id="modaltitle"></h3><div id="modalbody"></div></div></div>
+<script>
+"use strict";
+(function(){
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let w=0,h=0,dpr=1,stars=[],raf=0,visible=true;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(170,Math.floor(w*h/6800))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.25,a:Math.random()*.58+.16,p:Math.random()*6.28,s:Math.random()*.009+.002}));}
+function draw(){if(!visible)return;ctx.clearRect(0,0,w,h);stars.forEach(s=>{if(!reduced)s.p+=s.s;let a=s.a*(.72+.28*Math.sin(s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle="rgba(232,220,255,"+a+")";ctx.fill();});if(!reduced)raf=requestAnimationFrame(draw);}
+document.addEventListener("visibilitychange",()=>{visible=!document.hidden;cancelAnimationFrame(raf);if(visible)draw();});addEventListener("resize",()=>{resize();cancelAnimationFrame(raf);draw();});resize();draw();
+})();
+const menu=document.getElementById("menu"),links=document.getElementById("links");
+menu.addEventListener("click",()=>{let open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰";});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
+const reveal=document.querySelectorAll(".reveal");
+if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");observer.unobserve(e.target);}}),{threshold:.12});reveal.forEach(el=>observer.observe(el));}else reveal.forEach(el=>el.classList.add("in"));
+const memories={
+first:{title:"The first chapter",body:["Our first proper conversation was about getting to know each other. We started with the simple stuff — learning a little about the person on the other side of the screen.","Nothing needed to be dramatic. It was a beginning, and it became ours. ✦"]},
+walk:{title:"The walk after farewell",body:["The farewell ended, and we walked back. That is the moment I keep coming back to when I think of a memory that feels like ours.","It was not some huge movie scene. Just a walk — but somehow, it stayed with me."]},
+jokes:{title:"Our own kind of humour",body:["Mostly dark baatein. 😭 The kind of conversation where the topic can take a turn nobody else would expect.","Not every joke needs explaining. Some are funny because both people already know the context."]}
+};
+const letters={
+heavy:{title:"When the day feels heavy",body:["Meri Muni, agar aaj ka din thora difficult hai, toh khud ko thora time dena. Har cheez ek hi din mein figure out karna zaroori nahi.","Take a breath, drink some water, and give yourself the same patience you would give someone you care about. One difficult day does not get to define your whole story. ✦"]},
+smile:{title:"When you need a smile",body:["Important reminder: biryani is always a respectable answer. 😭","Also, I still have “black shyd” written down as your favourite colour. The “shyd” is important because I am not pretending to be 100% sure. You may submit a correction whenever you like."]},
+talks:{title:"When you miss our talks",body:["I still think it is nice how our first proper conversation was simply about getting to know each other. And now there are all these random talks, mostly-dark jokes, and little things that feel familiar.","Some conversations are ordinary while they are happening, then later you realise you remember them. This page has a few of those."]}
+};
+const modal=document.getElementById("modal"),modalTitle=document.getElementById("modaltitle"),modalBody=document.getElementById("modalbody"),close=document.getElementById("close");let lastFocus=null;
+function openNote(note){lastFocus=document.activeElement;modalTitle.textContent=note.title;modalBody.replaceChildren(...note.body.map(t=>{let p=document.createElement("p");p.textContent=t;return p;}));modal.classList.add("show");document.body.style.overflow="hidden";close.focus();}
+function closeNote(){modal.classList.remove("show");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+document.querySelectorAll("[data-memory]").forEach(b=>b.addEventListener("click",()=>openNote(memories[b.dataset.memory])));
+document.querySelectorAll("[data-letter]").forEach(b=>b.addEventListener("click",()=>openNote(letters[b.dataset.letter])));
+close.addEventListener("click",closeNote);modal.addEventListener("click",e=>{if(e.target===modal)closeNote();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeNote();});
+const questions=[
+{meta:"A detail from the beginning",q:"Think back to our first proper conversation. What were we doing?",o:["Trying to plan a perfect day","Getting to know each other","Debating over a movie","Trading game recommendations"],a:1,yes:"Yess — we were getting to know each other. A simple beginning, but it was ours. ✦",no:"It was the getting-to-know-you conversation. That was our first proper chapter."},
+{meta:"A name that stuck",q:"Which little name do I use for you?",o:["Moonlight","Boss lady","Meri Muni","Troublemaker"],a:2,yes:"Meri Muni. Obviously. Some names just belong to one person. 💜",no:"It's “Meri Muni”. That one has a place of its own here."},
+{meta:"One uncertain fact 😭",q:"I had to make a guess about your favourite colour. What did I write?",o:["Black — shyd","Lavender, definitely","Blue, no doubt","Green, I think"],a:0,yes:"BLACK — SHYD. 😭 The guess is on record, but I still need you to confirm it.",no:"I wrote “black shyd”. The “shyd” is there because I was guessing, not claiming expert knowledge."},
+{meta:"Our usual conversation genre",q:"If someone asked what our random talks are usually like, what would I say?",o:["Deep poetry every time","A full-time food review channel","Serious weather analysis","Mostly dark baatein"],a:3,yes:"Mostly dark baatein. 😭 A very specific genre, and somehow we keep finding new episodes.",no:"Mostly dark baatein. The conversation topics do have their own little plot twists."},
+{meta:"A moment I kept",q:"Which simple moment became one of my favourite memories?",o:["A random shopping trip","Walking back together after farewell","A movie-night plan","A school sports-day moment"],a:1,yes:"That walk back after farewell. It was a simple moment, but I still remember it. ✦",no:"It was the walk back after farewell. Maybe it sounds ordinary, but it stayed with me."},
+{meta:"A very important food question",q:"What food did I put down as your favourite?",o:["Pizza","Pasta","Biryani","Ice cream"],a:2,yes:"Biryani. 😭 Some questions really are just here to make sure you're paying attention.",no:"Biryani! I clearly need to keep that one written in very large letters. 🍚"}
+];
+let index=0,score=0,answered=false;
+const qcount=document.getElementById("qcount"),bar=document.getElementById("bar"),progress=document.getElementById("progress"),meta=document.getElementById("meta"),question=document.getElementById("question"),answers=document.getElementById("answers"),feedback=document.getElementById("feedback"),hint=document.getElementById("hint"),next=document.getElementById("next"),game=document.getElementById("game"),result=document.getElementById("result");
+function render(){answered=false;let q=questions[index];qcount.textContent=String(index+1).padStart(2,"0")+" / 06";bar.style.width=(index/questions.length*100)+"%";progress.setAttribute("aria-valuenow",String(index));meta.textContent=q.meta;question.textContent=q.q;answers.replaceChildren();feedback.classList.remove("show");feedback.textContent="Choose the answer that feels familiar.";hint.textContent=index===5?"One last little detail after this.":"Take your time. The stars aren't going anywhere.";next.classList.remove("ready");next.textContent=index===5?"See my result ✦":"Next memory →";q.o.forEach((label,i)=>{let b=document.createElement("button");b.type="button";b.className="answer";let letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);let text=document.createElement("span");text.textContent=label;b.append(letter,text);b.addEventListener("click",()=>choose(i,b));answers.append(b);});}
+function choose(choice,selected){if(answered)return;answered=true;let q=questions[index],buttons=[...answers.querySelectorAll("button")],ok=choice===q.a;buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});if(!ok)selected.classList.add("wrong");if(ok)score++;feedback.textContent=ok?q.yes:q.no;feedback.classList.add("show");bar.style.width=((index+1)/questions.length*100)+"%";progress.setAttribute("aria-valuenow",String(index+1));next.classList.add("ready");}
+function finish(){game.style.display="none";result.classList.add("show");document.getElementById("score").textContent=score+"/6";let title,copy;if(score===6){title="Every little star remembered.";copy="Okay, you remembered every detail. I'm impressed — and the universe is very pleased with you. ✨";}else if(score>=4){title="A lovely little constellation.";copy="You remembered most of our little details. The couple that slipped away can stay here for another look. 💜";}else if(score>=2){title="The stars are still finding their places.";copy="A few details played hide-and-seek. No worries — the point was never a perfect score. It was making you smile.";}else{title="A new trip around our universe.";copy="Some little details were hiding today. They're all waiting here for you, and there's no score pressure at all.";}document.getElementById("resulttitle").textContent=title;document.getElementById("resultcopy").textContent=copy;document.getElementById("lock").textContent="✧";document.getElementById("vaulttitle").textContent="You found the little door.";document.getElementById("vaulthint").textContent="The quiz is complete. Your note is ready whenever you are.";document.getElementById("vaultcontent").classList.add("show");}
+next.addEventListener("click",()=>{if(!answered)return;if(index<5){index++;render();}else finish();});
+document.getElementById("retry").addEventListener("click",()=>{index=0;score=0;result.classList.remove("show");game.style.display="block";document.getElementById("lock").textContent="⌑";document.getElementById("vaulttitle").textContent="A note is waiting behind this door.";document.getElementById("vaulthint").textContent="Complete all six questions and this little corner will open. No perfect score needed.";document.getElementById("vaultcontent").classList.remove("show");render();});
+render();
+</script>
+</body>
+</html>
